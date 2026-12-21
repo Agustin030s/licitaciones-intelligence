@@ -1,0 +1,25 @@
+{
+  "_nota": "Corpus FICTICIO y mínimo para los tests de agentes (no depende de los PDFs reales).",
+  "documentos": [
+    {
+      "doc_id": "pliego-test-2026-001",
+      "doc_type": "pliego",
+      "organismo": "Organismo de Prueba",
+      "numero_proceso": "99-0001-LPU26",
+      "paginas": {
+        "3": "CLÁUSULA 7 - GARANTÍA DE MANTENIMIENTO DE OFERTA. El oferente deberá constituir una garantía equivalente al cinco por ciento (5%) del monto total de la oferta. El presupuesto oficial asciende a $ 120.000.000,00 (pesos ciento veinte millones).",
+        "5": "CLÁUSULA 12 - EXPERIENCIA. El oferente deberá acreditar al menos dos (2) contratos de mesa de ayuda en el sector público ejecutados durante los últimos cinco (5) años, cada uno por un monto no inferior a $ 50.000.000. Deberá presentar certificado ISO 9001 vigente.",
+        "6": "CLÁUSULA 15 - APERTURA. La apertura de las ofertas se realizará el 15/03/2027 a las 11:00 horas. Plazo de mantenimiento de oferta: sesenta (60) días corridos. Garantía de cumplimiento del contrato: diez por ciento (10%) del monto adjudicado."
+      }
+    },
+    {
+      "doc_id": "compendio-test",
+      "doc_type": "normativa",
+      "norma": "Decreto 1030/2016",
+      "paginas": {
+        "80": "ARTÍCULO 78.- CLASES DE GARANTÍAS. Los oferentes deberán constituir garantía de mantenimiento de la oferta del cinco por ciento (5%) del monto total de la oferta.",
+        "81": "ARTÍCULO 79.- GARANTÍA DE CUMPLIMIENTO. El adjudicatario deberá integrar la garantía de cumplimiento del contrato dentro del plazo de cinco (5) días de recibida la orden de compra."
+      }
+    }
+  ]
+}

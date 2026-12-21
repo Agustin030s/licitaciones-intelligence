@@ -1,0 +1,3 @@
+id,organismo,numero_proceso,objeto,monto_estimado,fecha_apertura,url_origen,archivo
+pliego-demo-001,Ministerio de Prueba,99-0001-LPU26,Mesa de ayuda para 2.500 puestos,1200000000,2027-02-15,https://comprar.gob.ar/ejemplo,pliego-demo-001.txt
+Pliego Invalido!,Organismo X,1,,no-es-numero,,,
