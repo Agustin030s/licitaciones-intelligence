@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "descripcion": "Golden set de recuperación. Cada pregunta lista las páginas (doc_id + número de página del PDF original) que contienen la respuesta; las verificó a mano quien armó el set leyendo el texto extraído. Tipos: 'exacta' usa el vocabulario del documento (artículo, sigla, cifra); 'parafrasis' pregunta con otras palabras y pone a prueba la búsqueda vectorial. Cada página esperada trae una 'evidencia': una frase textual de esa página que contiene la respuesta; scripts/evaluate_rag.py verifica que siga estando en el texto indexado.",
+  "k": 5,
+  "preguntas": [
+    {
+      "id": "q01",
+      "tipo": "exacta",
+      "pregunta": "¿Qué porcentaje de garantía de mantenimiento de oferta exige el artículo 78 del Decreto 1030/2016?",
+      "relevantes": [
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 86,
+          "evidencia": "CINCO POR CIENTO (5%) del monto total de la oferta"
+        }
+      ],
+      "respuesta_esperada": "Cinco por ciento (5%) del monto total de la oferta (art. 78 inc. a)."
+    },
+    {
+      "id": "q02",
+      "tipo": "parafrasis",
+      "pregunta": "Si no estoy de acuerdo con cómo evaluaron las ofertas, ¿cuántos días tengo para presentar un reclamo?",
+      "relevantes": [
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 84,
+          "evidencia": "impugnar el dictamen de evaluación dentro de los TRES (3) días de su comunicación"
+        },
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 233,
+          "evidencia": "impugnar el dictamen de evaluación dentro de los TRES (3) días de su comunicación"
+        }
+      ],
+      "respuesta_esperada": "Tres (3) días desde la comunicación del dictamen de evaluación, previa garantía de impugnación (Decreto 1030 art. 73; PUByCG art. 31)."
+    },
+    {
+      "id": "q03",
+      "tipo": "parafrasis",
+      "pregunta": "¿Puedo constituir la garantía con una póliza de seguro de caución en vez de depositar dinero?",
+      "relevantes": [
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 238,
+          "evidencia": "pólizas electrónicas de seguro de caución"
+        },
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 237,
+          "evidencia": "FORMAS DE GARANTÍA"
+        }
+      ],
+      "respuesta_esperada": "Sí: el art. 39 del PUByCG admite pólizas electrónicas de seguro de caución, entre otras formas (efectivo, cheque certificado, títulos públicos, aval bancario, pagarés)."
+    },
+    {
+      "id": "q04",
+      "tipo": "exacta",
+      "pregunta": "¿Cuáles son las causales de desestimación no subsanables de una oferta?",
+      "relevantes": [
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 79,
+          "evidencia": "CAUSALES DE DESESTIMACIÓN NO SUBSANABLES"
+        },
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 80,
+          "evidencia": "Si contuviera condicionamientos"
+        }
+      ],
+      "respuesta_esperada": "Art. 66 del Decreto 1030/2016: documentación falsa, oferentes no habilitados (art. 28 Dto. 1023/01), inelegibles, entre otras."
+    },
+    {
+      "id": "q05",
+      "tipo": "parafrasis",
+      "pregunta": "¿Puedo pasarle el contrato a otra empresa o tercerizar parte del trabajo después de ganar?",
+      "relevantes": [
+        {
+          "doc_id": "compendio-onc-2023",
+          "page": 245,
+          "evidencia": "Queda prohibida la sub contratación o cesión del contrato"
+        }
+      ],
+      "respuesta_esperada": "No sin autorización previa y fundada de la autoridad que adjudicó; el cedente sigue obligado solidariamente (PUByCG art. 51)."
+    },
+    {
+      "id": "q06",
+      "tipo": "exacta",
+      "pregunta": "¿Qué multa aplica el INPI si el servicio de mantenimiento de software no alcanza los niveles mínimos de disponibilidad?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-inpi-2026-101-0006",
+          "page": 12,
+          "evidencia": "multa del DOS POR CIENTO (2%) del valor mensual del contrato"
+        }
+      ],
+      "respuesta_esperada": "Dos por ciento (2%) del valor mensual del contrato por cada evento (art. 21 inc. b)."
+    },
+    {
+      "id": "q07",
+      "tipo": "exacta",
+      "pregunta": "¿Cómo se combinan el puntaje técnico y el económico en la reingeniería del SINTRA del INCUCAI?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-incucai-2026-67-0008",
+          "page": 38,
+          "evidencia": "PTP = (PT × 0,60) + (PE × 0,40)"
+        }
+      ],
+      "respuesta_esperada": "PTP = PT × 0,60 + PE × 0,40; el PE es inversamente proporcional al precio."
+    },
+    {
+      "id": "q08",
+      "tipo": "parafrasis",
+      "pregunta": "¿Qué seniority piden para los programadores en la provisión de horas de desarrollo del Ministerio de Seguridad?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-minseguridad-2024-347-0015",
+          "page": 12,
+          "evidencia": "SENIOR (antigüedad superior a los 4 años)"
+        }
+      ],
+      "respuesta_esperada": "Nivel SENIOR (más de 4 años de antigüedad) en todos los perfiles."
+    },
+    {
+      "id": "q09",
+      "tipo": "parafrasis",
+      "pregunta": "¿Hay que ir a conocer las instalaciones antes de cotizar el mantenimiento de telecomunicaciones de la Armada?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-armada-2026-38-0333",
+          "page": 4,
+          "evidencia": "resulta imprescindible que los oferentes visiten el lugar de ejecución"
+        },
+        {
+          "doc_id": "pliego-armada-2026-38-0333",
+          "page": 41,
+          "evidencia": "Los oferentes deberán visitar todos los lugares"
+        }
+      ],
+      "respuesta_esperada": "Sí, se exige visita con Certificado de Visita (Anexo III), o en su defecto una declaración jurada."
+    },
+    {
+      "id": "q10",
+      "tipo": "exacta",
+      "pregunta": "¿Cuántos años de experiencia debe acreditar el personal propuesto para el Sistema de Registro Único de Audiencias de Gestión de Intereses?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-mininterior-2025-81-0014",
+          "page": 4,
+          "evidencia": "Acreditar CINCO (5) años de experiencia comprobable"
+        }
+      ],
+      "respuesta_esperada": "Cinco (5) años de experiencia comprobable y al menos tres (3) proyectos de alcance similar por profesional."
+    },
+    {
+      "id": "q11",
+      "tipo": "exacta",
+      "pregunta": "¿Cuántas licencias de antivirus ESET Endpoint Protection pide la Fuerza Aérea?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-faa-2025-40-14-0156",
+          "page": 26,
+          "evidencia": "Total de Licencias: 4500"
+        }
+      ],
+      "respuesta_esperada": "4500 licencias (104 para servidores y 4396 para estaciones cliente)."
+    },
+    {
+      "id": "q12",
+      "tipo": "parafrasis",
+      "pregunta": "¿Con qué criterio elige ANSES la oferta ganadora para la suscripción del escáner de vulnerabilidades web?",
+      "relevantes": [
+        {
+          "doc_id": "pliego-anses-2025-63-0003",
+          "page": 14,
+          "evidencia": "La recomendación de adjudicación recaerá sobre la oferta más conveniente"
+        }
+      ],
+      "respuesta_esperada": "La oferta más conveniente según precio, calidad, idoneidad del oferente y demás condiciones (art. 8 del pliego, art. 15 Dto. 1023/01)."
+    }
+  ]
+}

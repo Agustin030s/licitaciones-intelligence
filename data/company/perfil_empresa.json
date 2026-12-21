@@ -1,0 +1,89 @@
+{
+  "razon_social": "Andes Tecnología S.A.",
+  "cuit": "30-71234567-1",
+  "ficticia": true,
+  "inscripta_sipro": true,
+  "rubros": [
+    "Servicios informáticos",
+    "Desarrollo de software",
+    "Mesa de ayuda y soporte técnico",
+    "Infraestructura de redes y datacenter",
+    "Ciberseguridad"
+  ],
+  "certificaciones": [
+    {"nombre": "ISO 9001:2015", "emisor": "IRAM", "vigente_hasta": "2027-08-31"},
+    {"nombre": "ISO/IEC 27001:2022", "emisor": "IRAM", "vigente_hasta": "2027-03-15"},
+    {"nombre": "CMMI-DEV Nivel 3", "emisor": "CMMI Institute", "vigente_hasta": "2026-06-30"}
+  ],
+  "experiencia": [
+    {
+      "nombre": "Mesa de ayuda nivel 1 y 2 para 3.000 puestos",
+      "organismo": "Ministerio de Economía de la Provincia de Mendoza",
+      "rubro": "Mesa de ayuda y soporte técnico",
+      "anio": 2025,
+      "monto_ars": "480000000.00",
+      "duracion_meses": 24,
+      "sector_publico": true,
+      "descripcion": "Soporte multicanal 8x5 con SLA de resolución de 4 horas."
+    },
+    {
+      "nombre": "Desarrollo del sistema de expedientes digitales",
+      "organismo": "Municipalidad de Córdoba",
+      "rubro": "Desarrollo de software",
+      "anio": 2024,
+      "monto_ars": "310000000.00",
+      "duracion_meses": 18,
+      "sector_publico": true,
+      "descripcion": "Desarrollo a medida en Java/React con integración a firma digital."
+    },
+    {
+      "nombre": "Renovación de la red LAN/WAN de 40 sedes",
+      "organismo": "Banco de la Provincia de Neuquén",
+      "rubro": "Infraestructura de redes y datacenter",
+      "anio": 2023,
+      "monto_ars": "650000000.00",
+      "duracion_meses": 12,
+      "sector_publico": true,
+      "descripcion": "Provisión, instalación y soporte de switching y SD-WAN."
+    },
+    {
+      "nombre": "SOC 24x7 y gestión de vulnerabilidades",
+      "organismo": "Distribuidora Eléctrica del Sur S.A.",
+      "rubro": "Ciberseguridad",
+      "anio": 2024,
+      "monto_ars": "190000000.00",
+      "duracion_meses": 24,
+      "sector_publico": false,
+      "descripcion": "Monitoreo de seguridad 24x7 y respuesta a incidentes."
+    },
+    {
+      "nombre": "Soporte técnico en sitio para escuelas",
+      "organismo": "Dirección General de Escuelas de San Juan",
+      "rubro": "Mesa de ayuda y soporte técnico",
+      "anio": 2022,
+      "monto_ars": "95000000.00",
+      "duracion_meses": 12,
+      "sector_publico": true,
+      "descripcion": "Soporte en sitio a 220 establecimientos."
+    }
+  ],
+  "facturacion_anual": [
+    {"anio": 2023, "monto_ars": "1450000000.00"},
+    {"anio": 2024, "monto_ars": "2380000000.00"},
+    {"anio": 2025, "monto_ars": "3720000000.00"}
+  ],
+  "capacidad_financiera": {
+    "patrimonio_neto_ars": "1250000000.00",
+    "activo_corriente_ars": "1840000000.00",
+    "pasivo_corriente_ars": "920000000.00",
+    "capacidad_contratacion_ars": "2600000000.00"
+  },
+  "personal_clave": [
+    {"rol": "Project Manager", "cantidad": 3, "anios_experiencia_min": 8, "certificaciones": ["PMP"]},
+    {"rol": "Líder de mesa de ayuda", "cantidad": 2, "anios_experiencia_min": 6, "certificaciones": ["ITIL 4 Foundation"]},
+    {"rol": "Analista de ciberseguridad", "cantidad": 4, "anios_experiencia_min": 4, "certificaciones": ["CompTIA Security+"]},
+    {"rol": "Ingeniero de redes", "cantidad": 5, "anios_experiencia_min": 5, "certificaciones": ["CCNP Enterprise"]},
+    {"rol": "Desarrollador senior", "cantidad": 12, "anios_experiencia_min": 5, "certificaciones": []}
+  ],
+  "provincias": ["Mendoza", "San Juan", "Córdoba", "Neuquén", "CABA", "Buenos Aires"]
+}
