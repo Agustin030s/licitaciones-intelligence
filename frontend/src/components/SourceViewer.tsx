@@ -86,7 +86,7 @@ function Encabezado({ cita, docs, onCerrar, children }: { cita: CitaRef | undefi
 function Portal({ run, proceso }: { run: RunOut; proceso: string }) {
   const filas = datosPortal(run.result, proceso);
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-[26px] py-[22px]">
+    <div className="relative min-h-0 flex-1 overflow-y-auto px-[26px] py-[22px]">
       <div className="bg-sheet px-10 py-8 text-[13.5px] text-sheet-ink shadow-[0_1px_2px_rgba(22,33,43,.08),0_8px_24px_rgba(22,33,43,.06)]">
         <div className="mb-4 flex justify-between border-b border-sheet-rule pb-2 text-[10.5px] text-[#8A98A3]">
           <span>COMPR.AR {proceso}</span>
@@ -144,7 +144,7 @@ function Hoja({ run, docId, pagina: inicial, doc }: { run: RunOut; docId: string
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto px-[26px] py-[22px] max-sm:px-3">
+      <div className="relative min-h-0 flex-1 overflow-y-auto px-[26px] py-[22px] max-sm:px-3">
         <p className="mb-3 flex items-center gap-2 text-[12.5px] text-muted">
           {citada && ubicacion && <i aria-hidden="true" className="h-3 w-[22px] flex-none rounded-sm bg-marker" />}
           {leyenda}

@@ -81,7 +81,10 @@ export function Conversacion({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-8 pb-4 pt-5 max-md:px-4">
+      {/* `relative`: los textos sr-only (position: absolute) se ubican respecto de este contenedor.
+          Sin él quedan anclados al documento, lo estiran más allá de la ventana y aparece un
+          scroll de página que deja una franja vacía debajo del chat. */}
+      <div className="relative min-h-0 flex-1 overflow-y-auto px-8 pb-4 pt-5 max-md:px-4">
         <CaseHeader thread={thread} runs={runs} />
 
         {runs === null && !error && (

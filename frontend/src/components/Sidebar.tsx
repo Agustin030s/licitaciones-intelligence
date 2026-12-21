@@ -24,7 +24,7 @@ export function Sidebar({
       <button type="button" onClick={onNueva} className={cx(boton.base, boton.primario, "m-4 h-[38px]")}>
         Nueva consulta
       </button>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-4">
+      <div className="relative min-h-0 flex-1 overflow-y-auto pb-4">
         {error != null && (
           <div className="px-4">
             <AvisoError error={error} titulo="No se pudieron cargar las conversaciones" />
