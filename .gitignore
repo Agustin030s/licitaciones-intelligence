@@ -1,0 +1,40 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Vector stores, checkpoints y artefactos locales
+vector_store/
+chroma_db/
+*.sqlite
+*.sqlite3
+
+# Documentos descargados a mano (ver data/SOURCES.md para obtenerlos)
+data/raw/**/*.pdf
+data/raw/**/*.PDF
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Resultados de pruebas de carga crudos
+results/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

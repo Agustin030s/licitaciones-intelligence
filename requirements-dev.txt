@@ -1,0 +1,14 @@
+# Dependencias de DESARROLLO: tests, linters y tipado. Incluye las de producción.
+# Instalar:  pip install -r requirements-dev.txt
+-r requirements.txt
+
+# --- Tests (sin API keys ni Redis real) ------------------------------------------
+pytest>=9.2,<10
+pytest-asyncio>=1.5,<2                  # asyncio_mode=auto (ver pyproject.toml)
+pytest-cov>=7.1,<8
+fakeredis>=2.41,<3                      # FakeAsyncRedis: imita redis.asyncio (incluye Streams y transacciones)
+opentelemetry-sdk>=1.46,<2              # InMemorySpanExporter: los tests verifican el span en ERROR
+
+# --- Calidad de código --------------------------------------------------------
+ruff>=0.17,<0.18                        # lint + formato (reglas ASYNC: nada bloqueante dentro de async def)
+mypy>=2.5,<3

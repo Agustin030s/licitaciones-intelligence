@@ -1,0 +1,50 @@
+# Dependencias de PRODUCCIÓN (API, worker e ingesta).
+# Python 3.12+ (Docker: 3.12; también verificado con 3.13). Versiones y soporte de Python
+# verificados en PyPI el 2026-12-19: todas declaran 3.12 y 3.13.
+# Instalar:  pip install -r requirements.txt     (para desarrollo: requirements-dev.txt)
+
+# --- Orquestación de agentes (LangGraph / LangChain) ---------------------------
+langgraph>=1.3,<2                       # StateGraph, interrupt(), Command(resume=...)
+langchain-core>=1.9,<2
+langchain>=1.7,<2                       # create_agent: bucle ReAct de los especialistas
+langchain-classic>=1.1,<2               # EnsembleRetriever (RRF); en LangChain 1.x se movió acá
+langchain-text-splitters>=1.2,<2        # RecursiveCharacterTextSplitter por tokens (secciones largas)
+# BM25 propio sobre rank-bm25 (no langchain-community: está en retiro y su BM25Retriever no filtra por metadatos)
+rank-bm25>=0.2.2,<0.3
+
+# --- LLM: Anthropic (principal) --------------------------------------------------
+langchain-anthropic>=1.9,<2             # ChatAnthropic: effort, betas y salida json_schema
+anthropic>=2.22,<3                      # SDK (lo usa langchain-anthropic; lo instrumenta Phoenix)
+# OpenAI es OPCIONAL (LLM_PROVIDER=openai) y se importa de forma diferida:
+#   pip install "langchain-openai>=1.8,<2"
+
+# --- Embeddings y reranking: SIEMPRE Voyage AI -----------------------------------
+voyageai>=0.6,<0.7                      # AsyncClient.embed(input_type=...) y .rerank()
+tokenizers>=0.20,<1                     # voyageai 0.6 usa Tokenizer.no_truncation(), que tokenizers 1.0 eliminó
+
+# --- RAG: PDF, chunking y vector stores ------------------------------------------
+pypdf>=7.4,<8                           # BSD-3 (ver ADR 0005: no usamos PyMuPDF por ser AGPL)
+tiktoken>=0.12,<1                       # chunking por tokens
+chromadb>=1.5,<2                        # vector store por defecto (local, persistente)
+pinecone>=11,<12                        # opcional: VECTOR_STORE=pinecone (SDK oficial, sin langchain-pinecone)
+
+# --- Configuración y validación --------------------------------------------------
+pydantic>=2.14,<3
+pydantic-settings>=2.16,<3              # Settings desde .env (ver ADR 0007)
+
+# --- API ------------------------------------------------------------------------------
+fastapi>=0.168,<1                       # SSE nativo (fastapi.sse) desde 0.135
+uvicorn[standard]>=0.58,<1
+httpx>=0.28,<1                          # cliente HTTP async (health de Phoenix, scripts)
+
+# --- Redis: cola, runs, eventos (Streams) y checkpoints ------------------------------
+redis>=8.2,<9                           # SOLO redis.asyncio dentro de código async
+langgraph-checkpoint-redis>=0.7,<0.8    # AsyncRedisSaver (requiere RedisJSON + RediSearch: imagen redis:8)
+langgraph-checkpoint-sqlite>=3.2,<4     # fallback CHECKPOINTER=sqlite (AsyncSqliteSaver)
+aiosqlite>=0.21,<1
+
+# --- Observabilidad (Phoenix por defecto; LangSmith opcional por variables de entorno) -
+arize-phoenix-otel>=0.17,<1             # phoenix.otel.register (OTLP http/protobuf)
+opentelemetry-api>=1.46,<2              # spans propios (run.execute, job_store.*); lo trae phoenix-otel
+openinference-instrumentation-langchain>=0.1.94,<0.2
+openinference-instrumentation-anthropic>=3.4,<4

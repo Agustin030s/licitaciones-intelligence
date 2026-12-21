@@ -1,0 +1,32 @@
+# Lo que NO entra al contexto de build de la imagen del backend.
+# Secretos: las keys llegan por env_file en docker compose, nunca quedan en la imagen.
+.env
+.env.*
+!.env.example
+
+# Entornos y cachés locales
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datos y estado: se MONTAN como volúmenes (data/, vector_store/), no se copian
+data/
+vector_store/
+results/
+screenshots/
+
+# El frontend tiene su propia imagen (frontend/Dockerfile)
+frontend/
+
+# Repositorio y editores
+.git/
+.gitignore
+.vscode/
+.idea/
+docs/
