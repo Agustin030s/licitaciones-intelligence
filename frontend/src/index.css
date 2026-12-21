@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Modo oscuro por clase en <html> (lo aplica index.html antes de pintar y el selector de tema). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------------------------
+   Tokens del diseño (docs/design/rediseno-interfaz.html). Las utilidades de Tailwind apuntan a
+   estas variables (`@theme inline`), así que bg-paper, text-ink, border-rule... cambian solos con
+   el tema. La HOJA del pliego (sheet) es papel: queda clara también en modo oscuro.
+   --------------------------------------------------------------------------------------------- */
+:root {
+  --paper: #eef1f0;
+  --surface: #ffffff;
+  --sheet: #fbfbf8;
+  --sheet-ink: #22303b;
+  --sheet-rule: #e3e6e3;
+  --ink: #16212b;
+  --muted: #5b6b78;
+  --faint: #8a98a3;
+  --rule: #d8dfe3;
+  --rule-soft: #edf1f3;
+  --accent: #1f4e8c;
+  --accent-soft: #e6edf6;
+  --on-accent: #ffffff;
+  --marker: #ffe58a;
+  --marker-edge: #e2c350;
+  --ok: #2f7d57;
+  --ok-soft: #e4f2ea;
+  --bad: #b4432f;
+  --bad-soft: #f8e6e2;
+  --unk: #8a6d1f;
+  --unk-soft: #f6efd9;
+  --unk-edge: #e7d7a6;
+  --neutral-soft: #eceff1;
+  --track: #e7ecef;
+  --desk: #e4e8e7; /* fondo detrás de la hoja */
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #141b22;
+  --surface: #1b242d;
+  --ink: #e6ecf0;
+  --muted: #9aa8b3;
+  --faint: #7b8996;
+  --rule: #2b3742;
+  --rule-soft: #24303a;
+  --accent: #7fa8e0;
+  --accent-soft: #1e2f45;
+  --on-accent: #0e1620; /* texto oscuro sobre el azul claro: blanco no llega a AA */
+  --ok: #5cc08a;
+  --ok-soft: #173227;
+  --bad: #e07a66;
+  --bad-soft: #3a221d;
+  --unk: #d9b451;
+  --unk-soft: #332b14;
+  --unk-edge: #5c4c1f;
+  --neutral-soft: #26313b;
+  --track: #2b3742;
+  --desk: #10161c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sheet: var(--sheet);
+  --color-sheet-ink: var(--sheet-ink);
+  --color-sheet-rule: var(--sheet-rule);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-marker: var(--marker);
+  --color-marker-edge: var(--marker-edge);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-unk: var(--unk);
+  --color-unk-soft: var(--unk-soft);
+  --color-unk-edge: var(--unk-edge);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-track: var(--track);
+  --color-desk: var(--desk);
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+}
+
+/* Resaltador: banda amarilla que no tapa el interlineado (igual que el mockup). */
+mark.resaltador {
+  background: linear-gradient(180deg, transparent 8%, var(--marker) 8%, var(--marker) 92%, transparent 92%);
+  color: inherit;
+  padding: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
