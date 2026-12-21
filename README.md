@@ -1,5 +1,7 @@
 # Analista de Licitaciones Públicas — The Intelligence System
 
+[![CI](https://github.com/Agustin030s/licitaciones-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Agustin030s/licitaciones-intelligence/actions/workflows/ci.yml)
+
 Proyecto final del curso de AI Engineering. Es un analista que lee licitaciones públicas **reales** de
 Argentina (pliegos publicados en COMPR.AR) y la normativa de compras del Estado, y responde si a una empresa le
 conviene presentarse: qué requisitos cumple, cuáles no, qué riesgos hay y de dónde sale cada dato.
@@ -377,6 +379,8 @@ Phoenix se listan en [`screenshots/README.md`](screenshots/README.md).
 ### Tests unitarios
 
 Sin keys ni servicios reales: Redis con fakeredis, y LLMs y embeddings simulados.
+En cada push, GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) corre estos mismos controles
+en Python 3.12 y Node 24, y falla si la cobertura del backend baja del 90 %.
 
 ```powershell
 .venv\Scripts\python.exe -m pytest --cov=backend          # 382 tests
