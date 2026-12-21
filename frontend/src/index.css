@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------------------------
-   Tokens del diseño (docs/design/rediseno-interfaz.html). Las utilidades de Tailwind apuntan a
+   Tokens del diseño de la interfaz. Las utilidades de Tailwind apuntan a
    estas variables (`@theme inline`), así que bg-paper, text-ink, border-rule... cambian solos con
    el tema. La HOJA del pliego (sheet) es papel: queda clara también en modo oscuro.
    --------------------------------------------------------------------------------------------- */

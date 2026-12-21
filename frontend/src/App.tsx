@@ -1,4 +1,4 @@
-// Layout del diseño (docs/design/rediseno-interfaz.html): barra superior y tres columnas
+// Layout del diseño de la interfaz: barra superior y tres columnas
 // 272px | conversación | 520px. Menos de 1280px: el visor es un panel lateral que se abre al tocar
 // una cita. Menos de 768px: una sola columna y las conversaciones en un menú.
 import { useCallback, useEffect, useMemo, useState } from "react";

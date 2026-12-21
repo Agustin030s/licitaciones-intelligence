@@ -319,12 +319,24 @@ Invoke-RestMethod -Method Post "$api/runs/$run/approval" -ContentType "applicati
 
 ## Interfaz
 
-El diseño de referencia está en [`docs/design/rediseno-interfaz.png`](docs/design/rediseno-interfaz.png) (con sus
-medidas y colores exactos en `rediseno-interfaz.html`). El frontend lo reproduce con React + TypeScript + Tailwind,
-conectado a la API real y sin lógica de negocio: todo lo que muestra (veredicto, puntaje, requisitos, citas,
-costo) ya lo calculó el backend.
+El frontend (React + TypeScript + Tailwind) es una capa delgada sobre la API: no tiene lógica de negocio, y todo
+lo que muestra (veredicto, puntaje, requisitos, citas, costo) ya lo calculó el backend.
 
-![Diseño de referencia](docs/design/rediseno-interfaz.png)
+**Una consulta, paso a paso:**
+
+1. **Nueva consulta:** escribís la pregunta y, si querés, elegís la licitación y la fecha de referencia ("Analizar
+   al"). Con una fecha anterior a la apertura se ve el análisis completo de un proceso que ya cerró.
+2. **Aprobación del costo:** si el análisis estimado supera el umbral (USD 0,05), aparece una tarjeta para aprobarlo
+   antes de que se gaste nada.
+3. **En vivo:** el recorrido de los agentes avanza paso a paso y la respuesta se escribe token a token.
+4. **Dictamen:** el veredicto con su puntaje, el resumen con sus citas y la tabla de requisitos (cumple, no cumple o
+   sin datos) con la evidencia de cada uno.
+5. **Verificar:** al hacer clic en una cita, el visor de la derecha abre esa página del pliego o de la normativa con
+   el fragmento resaltado.
+6. **Registrar la oportunidad:** si la recomendación lo permite, una segunda tarjeta pide aprobación para cargarla
+   en el CRM. La decisión queda registrada con quién la tomó.
+
+**Qué tiene cada parte:**
 
 - **Barra lateral:** las consultas agrupadas en Hoy, Esta semana y Anteriores. Cada una se titula por su
   licitación (objeto abreviado + organismo, desde `metadata.csv`) o, si no tiene, por su primera pregunta.
@@ -406,6 +418,22 @@ total.
 corrida, y el reporte trae el `trace_id` de cada caso. En http://localhost:6006 → proyecto → filtrá por ese
 rango. El `session.id` de cada traza es el `thread_id`, y el caso 6 queda con su span raíz `run.execute` en
 **ERROR** con la excepción adjunta.
+
+### Trazas en Phoenix
+
+Capturas de la corrida del smoke test y de la prueba de carga del 20/12/2026 (proyecto `licitaciones-intelligence`).
+Cada tramo de ejecución de un run es una traza `run.execute`; las de un mismo run comparten el `run_id` y las de
+una conversación, el `session.id`.
+
+| Qué muestra | Captura |
+|---|---|
+| **Lista de trazas** con su estado, latencia, tokens y costo. | ![](screenshots/phoenix-lista-trazas.png) |
+| **Árbol de una traza:** `run.execute` → job store → nodos del grafo → herramientas → llamadas al LLM. | ![](screenshots/phoenix-arbol-traza.png) |
+| **Reanudación después de la aprobación humana:** el evento `hitl.resume` con quién aprobó, y los nodos `human_approval` → `execute_action` → `registrar_oportunidad`. | ![](screenshots/phoenix-hitl.png) |
+| **Costo y metadatos del run:** `run.cost_usd`, `run.status`, `run_id`, `request_id` y `session.id` (el `thread_id`). | ![](screenshots/phoenix-costo.png) |
+| **Latencia durante la prueba de carga:** percentiles por minuto y las trazas ordenadas por latencia (la más larga, 1 min 44 s y 260 mil tokens). | ![](screenshots/phoenix-latencia-p95.png) |
+| **Run FAILED** (caso 6, vector store caído a propósito): la traza en estado **Error**, con la excepción y su stack trace como evento del span. | ![](screenshots/phoenix-run-failed.png) |
+| **Sesiones:** las trazas agrupadas por conversación (`session.id` = `thread_id`). | ![](screenshots/phoenix-session.png) |
 
 ### Prueba de carga
 

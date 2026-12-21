@@ -1,5 +1,5 @@
 // Piezas visuales compartidas, con los tokens del diseño (index.css). Sin sombras por tarjeta,
-// sin gradientes ni mayúsculas decorativas (docs/design/rediseno-interfaz.html).
+// sin gradientes ni mayúsculas decorativas, como pide el diseño.
 import type { ReactNode } from "react";
 import { ApiError } from "../api/client";
 import type { TonoEstado } from "../lib/presentacion";
