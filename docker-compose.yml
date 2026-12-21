@@ -1,0 +1,140 @@
+# Todo el sistema con un solo comando:   ./run.ps1  (Windows)   |   ./run.sh  (Linux/macOS)
+# o directamente:                         docker compose up -d --build
+#
+#   redis     cola, runs, eventos (Streams) y checkpoints        :6379
+#   phoenix   trazas (UI + colector OTLP)                         http://localhost:6006
+#   ingest    one-shot: indexa los documentos si hace falta
+#   api       FastAPI                                             http://localhost:8000/docs
+#   worker    ejecuta los runs (proceso aparte; escala con --scale worker=N)
+#   frontend  nginx con el build de React                         http://localhost:8080
+name: licitaciones-intelligence
+
+# Variables comunes del backend dentro de la red de compose (los servicios se llaman por su
+# nombre, no localhost). Pisan las del .env, que está pensado para correr en la PC.
+x-backend-env: &backend-env
+  REDIS_URL: redis://redis:6379/0
+  PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+  CHECKPOINTER: redis
+  CHROMA_DIR: /app/vector_store/chroma
+  REGISTRY_DIR: /app/vector_store/registry
+  DATA_DIR: /app/data
+  COMPANY_PROFILE_PATH: /app/data/company/perfil_empresa.json
+  GOLDEN_SET_PATH: /app/data/eval/golden_set.json
+  LOG_JSON: "true"
+
+x-backend: &backend
+  build: .
+  image: licitaciones-intelligence-backend:latest
+  env_file: .env
+  volumes:
+    # Datos de entrada (solo lectura) y vector store compartido con la ingesta local:
+    # si ya corriste `python scripts/ingest.py` en tu PC, el contenedor reutiliza ese índice.
+    - ./data:/app/data:ro
+    - ./vector_store:/app/vector_store
+  restart: unless-stopped
+
+services:
+  redis:
+    # Redis 8 trae RedisJSON y RediSearch en el núcleo: los necesita el checkpointer
+    # (AsyncRedisSaver). /api/v1/health lo verifica (componente redis_modules). Ver ADR 0002.
+    image: redis:8
+    # appendonly: cada operación se escribe a disco. Si el contenedor se reinicia, la cola,
+    # los runs y los checkpoints (incluido un run pausado esperando aprobación) sobreviven.
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      # Solo lo usa el modo sin Docker (uvicorn en la PC). Si el 6379 está ocupado:
+      # REDIS_HOST_PORT=6380 en el .env (y REDIS_URL=redis://localhost:6380/0 para la PC).
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  phoenix:
+    # Versión fijada (verificada en Docker Hub el 2026-12-20): "latest" puede cambiar el
+    # esquema de su base entre corridas. UI y OTLP HTTP en 6006; OTLP gRPC en 4317.
+    image: arizephoenix/phoenix:23.2.0
+    ports:
+      - "6006:6006"
+      - "4317:4317"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data   # las trazas persisten en el volumen
+      # La imagen escucha en todas las interfaces y, sin esta variable, activa el login: el
+      # colector rechaza (401) las trazas sin API key (pasó en el M7). Entorno local de curso:
+      # se desactiva. En un despliegue real: activarlo y pasar PHOENIX_API_KEY al backend.
+      PHOENIX_ENABLE_AUTH: "false"
+    volumes:
+      - phoenix-data:/mnt/data
+    restart: unless-stopped
+
+  ingest:
+    <<: *backend
+    # One-shot: si la colección ya tiene chunks no hace nada (--if-needed). Para reindexar:
+    #   docker compose run --rm ingest python scripts/ingest.py --reindex
+    command: ["python", "scripts/ingest.py", "--if-needed"]
+    environment:
+      <<: *backend-env
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      # Los runs los ejecuta el servicio `worker`: la API solo atiende HTTP (se escalan aparte).
+      # Con WORKER_CONCURRENCY>0 la API también ejecutaría runs en su propio proceso.
+      WORKER_CONCURRENCY: "0"
+      # Entorno local de demostración: permite que el smoke test simule el vector store caído
+      # (header X-Fault-Injection). En producción: false.
+      ENABLE_FAULT_INJECTION: ${ENABLE_FAULT_INJECTION:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      phoenix:
+        condition: service_started
+      ingest:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "backend.worker.worker"]
+    environment:
+      <<: *backend-env
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+    # Apagado ordenado: SIGTERM -> deja de tomar runs y espera a los que están en curso
+    # (SHUTDOWN_GRACE_S). Lo que no termine se retoma desde su checkpoint al volver.
+    stop_grace_period: 30s
+    healthcheck:
+      disable: true   # no expone HTTP: el healthcheck de la imagen es el de la API
+    depends_on:
+      redis:
+        condition: service_healthy
+      ingest:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Rutas relativas: nginx reenvía /api al servicio api (sin CORS y sin URLs fijas).
+        VITE_API_BASE_URL: /api/v1
+        VITE_PHOENIX_URL: ${PHOENIX_PUBLIC_URL:-http://localhost:6006}
+    image: licitaciones-intelligence-frontend:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  phoenix-data:
