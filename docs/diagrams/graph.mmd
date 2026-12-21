@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	prepare_run(prepare_run)
+	human_approval(human_approval)
+	supervisor(supervisor)
+	research(research)
+	requirements(requirements)
+	eligibility(eligibility)
+	synthesizer(synthesizer)
+	validation(validation)
+	propose_action(propose_action)
+	execute_action(execute_action)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> prepare_run;
+	eligibility --> supervisor;
+	human_approval -.-> __end__;
+	human_approval -.-> execute_action;
+	human_approval -.-> supervisor;
+	prepare_run -.-> human_approval;
+	prepare_run -.-> supervisor;
+	propose_action -.-> __end__;
+	propose_action -.-> human_approval;
+	requirements --> supervisor;
+	research --> supervisor;
+	supervisor -.-> eligibility;
+	supervisor -.-> propose_action;
+	supervisor -.-> requirements;
+	supervisor -.-> research;
+	supervisor -.-> synthesizer;
+	supervisor -.-> validation;
+	synthesizer --> supervisor;
+	validation --> supervisor;
+	execute_action --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
