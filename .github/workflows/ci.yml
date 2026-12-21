@@ -1,0 +1,81 @@
+# Integración continua: en cada push y pull request verifica, en una máquina limpia, que el
+# backend y el frontend pasan sus controles. No usa keys ni servicios reales (los tests simulan
+# los LLMs, los embeddings y Redis), así que no necesita secretos ni gasta dinero.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # para correrlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+# Si llega un push nuevo a la misma rama, se cancela la corrida anterior (ya no importa).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Python 3.12: la versión mínima del proyecto y la de la imagen de Docker.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Ruff (lint y formato)
+        run: |
+          ruff check backend scripts
+          ruff format --check backend scripts
+
+      - name: Mypy
+        run: |
+          mypy
+          mypy --explicit-package-bases scripts
+
+      - name: Pytest con cobertura
+        # Falla si la cobertura del backend baja del 90 % (hoy está en ~95 %).
+        run: pytest --cov=backend --cov-report=term --cov-fail-under=90
+
+  frontend:
+    name: Frontend (typecheck, tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      # Node 24: dentro del rango que piden Vite 8, Vitest 5 y jsdom 31.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Build de producción
+        run: npm run build
