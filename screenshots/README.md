@@ -11,6 +11,18 @@ cd frontend; npx playwright install chromium; npm run screenshots
 El script busca en la API una conversación de cada tipo (elegibilidad, aprobación pendiente, normativa y run
 fallido) y no crea runs nuevos. Se ven en la sección "Interfaz" del README.
 
+## Ejecución en vivo con su `trace_id` (ya tomadas)
+
+`vivo/` sigue una consulta real de punta a punta con el mismo `trace_id`: en curso en la interfaz, terminada,
+en la API (`GET /api/v1/runs/{run_id}`) y en Phoenix.
+
+```powershell
+cd frontend; npm run screenshots:vivo
+```
+
+**Crea un run real** (unos centavos de dólar). Con `RUN_ID=<id>` se engancha a un run ya encolado en lugar de
+crear otro. Necesita el worker levantado.
+
 ## Phoenix (a tomar a mano)
 
 Abrí http://localhost:6006 → proyecto **`licitaciones-intelligence`**. Para encontrar las trazas de una corrida

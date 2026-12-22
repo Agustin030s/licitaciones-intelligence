@@ -64,6 +64,8 @@ describe("Dictamen", () => {
     expect(screen.getByText("7 llamadas al modelo")).toBeInTheDocument();
     expect(screen.getByText("USD 0,031")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ver traza en Phoenix/ })).toHaveAttribute("href", expect.stringContaining("abc123"));
+    // El trace_id se ve en el pie, para cruzar la respuesta con Phoenix y con los logs.
+    expect(screen.getByText("abc123").tagName).toBe("CODE");
     // El texto del LLM no se interpreta como HTML.
     expect(container.querySelector("img")).toBeNull();
     // La cita del texto y la de la tabla abren la misma página.
@@ -86,6 +88,12 @@ describe("Dictamen", () => {
     expect(screen.queryByRole("meter")).toBeNull();
     expect(screen.queryByRole("table")).toBeNull();
     expect(screen.getByText("El plazo es de 60 días.")).toBeInTheDocument();
+  });
+
+  it("muestra el trace_id mientras el run está en curso", () => {
+    const r = run({ status: "RUNNING", final_answer: null, result: null });
+    conContexto(<Dictamen run={r} texto="" enVivo activo />);
+    expect(screen.getByText("abc123")).toBeInTheDocument();
   });
 
   it("marca con el resaltador la cita abierta", () => {

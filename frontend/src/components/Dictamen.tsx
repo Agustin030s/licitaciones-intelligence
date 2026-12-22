@@ -132,11 +132,20 @@ export function Dictamen({ run, texto, enVivo, activo }: { run: RunOut; texto: s
           </span>
         )}
         <span>{usd(run.usage.cost_usd)}</span>
+        {/* El trace_id está a la vista (y se selecciona con un clic) para cruzar esta respuesta con
+            su traza en Phoenix, los logs de la API y el smoke test. Se conoce desde que la ejecución
+            arranca: la API lo guarda antes de publicar run.started y la vista recarga el run ahí. */}
         {run.trace_id && (
-          <a className={cx(enlace, "ml-auto")} href={urlTraza(run.trace_id)} target="_blank" rel="noreferrer">
-            Ver traza en Phoenix
-            <span className="sr-only"> (trace {run.trace_id}, se abre en otra pestaña)</span>
-          </a>
+          <span className="ml-auto inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              trace_id{" "}
+              <code className="select-all rounded bg-track px-1.5 py-0.5 font-mono text-[11.5px] text-ink">{run.trace_id}</code>
+            </span>
+            <a className={enlace} href={urlTraza(run.trace_id)} target="_blank" rel="noreferrer">
+              Ver traza en Phoenix
+              <span className="sr-only"> (se abre en otra pestaña)</span>
+            </a>
+          </span>
         )}
       </footer>
     </article>

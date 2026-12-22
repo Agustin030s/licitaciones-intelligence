@@ -378,16 +378,35 @@ Phoenix se listan en [`screenshots/README.md`](screenshots/README.md).
 
 ### Tests unitarios
 
-Sin keys ni servicios reales: Redis con fakeredis, y LLMs y embeddings simulados.
-En cada push, GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) corre estos mismos controles
-en Python 3.12 y Node 24, y falla si la cobertura del backend baja del 90 %.
+Sin keys, sin `.env`, sin Docker, sin los PDFs y **sin internet**: Redis con fakeredis, LLMs y embeddings
+simulados, y el vocabulario de tiktoken incluido en `backend/tests/fixtures/tiktoken/`. En cada push, GitHub
+Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) corre estos mismos controles en una máquina
+limpia con Python 3.12 y Node 24, con la red bloqueada durante los tests, y falla si la cobertura del backend baja
+del 90 %.
+
+Desde un clon recién descargado (requiere Python 3.12 o superior y Node 22.22, 24.15 o superior, como fija
+`frontend/package.json`):
 
 ```powershell
+# Windows (PowerShell)
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
 .venv\Scripts\python.exe -m pytest --cov=backend          # 382 tests
 .venv\Scripts\python.exe -m ruff check backend scripts
 .venv\Scripts\python.exe -m mypy
-cd frontend; npm test; npm run build                       # 34 tests (Vitest) y build de producción
+cd frontend; npm ci; npm test; npm run build               # 35 tests (Vitest) y build de producción
 ```
+
+```bash
+# Linux / macOS
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+.venv/bin/python -m pytest --cov=backend
+cd frontend && npm ci && npm test && npm run build
+```
+
+Los tests no corren dentro del contenedor `api`: la imagen de producción no instala las dependencias de
+desarrollo (pytest, ruff, mypy).
 
 Cobertura del backend (sin contar los tests): **94,9 %**. Por paquete: `agents` 97,6 %, `rag` 94,6 %,
 `services` 89,7 %, `app` 97,0 %, `tools` 99,6 %, `core` 95,1 %.
@@ -438,6 +457,24 @@ una conversación, el `session.id`.
 | **Latencia durante la prueba de carga:** percentiles por minuto y las trazas ordenadas por latencia (la más larga, 1 min 44 s y 260 mil tokens). | ![](screenshots/phoenix-latencia-p95.png) |
 | **Run FAILED** (caso 6, vector store caído a propósito): la traza en estado **Error**, con la excepción y su stack trace como evento del span. | ![](screenshots/phoenix-run-failed.png) |
 | **Sesiones:** las trazas agrupadas por conversación (`session.id` = `thread_id`). | ![](screenshots/phoenix-session.png) |
+
+### Una ejecución en vivo, seguida por su `trace_id`
+
+Una consulta real del 22/12/2026, de punta a punta: “¿Qué plazo de mantenimiento de oferta fija el Decreto
+1030/2016?” (`run_0b9ee91253254cfa89bc126416891376`, 32 s, 8 llamadas al modelo, USD 0,030). El mismo
+**`trace_id f0496940d74b0954a4eed66d7fee1b06`** aparece en la interfaz mientras el run se ejecuta, en la respuesta
+terminada, en la API y en Phoenix. La interfaz lo muestra desde que la ejecución arranca: el worker lo guarda en el
+run antes de publicar `run.started`.
+
+| Paso | Captura |
+|---|---|
+| **1. En curso:** el supervisor ya decidió, el investigador está buscando en la normativa y el `trace_id` ya está en el pie. | ![](screenshots/vivo/1-en-curso.png) |
+| **2. Terminada:** la respuesta con sus citas, validada por reglas y juez, con el costo y el mismo `trace_id`. | ![](screenshots/vivo/2-terminado.png) |
+| **3. En la API:** `GET /api/v1/runs/{run_id}` devuelve el `trace_id` (resaltado), junto con el `request_id` y el uso de tokens por modelo. | ![](screenshots/vivo/3-api-run.png) |
+| **4. En Phoenix:** esa traza, con el mismo ID en el encabezado, el árbol `run.execute` → supervisor → research → herramientas → LLM, y el `run_id` y el `request_id` en los metadatos. | ![](screenshots/vivo/4-phoenix-traza.png) |
+
+Para repetirlo: con el stack levantado, `cd frontend; npm run screenshots:vivo`. Ojo: a diferencia de
+`npm run screenshots`, este script **crea un run real** (unos centavos de dólar).
 
 ### Prueba de carga
 
