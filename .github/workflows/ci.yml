@@ -47,8 +47,13 @@ jobs:
           mypy
           mypy --explicit-package-bases scripts
 
-      - name: Pytest con cobertura
+      - name: Pytest con cobertura (sin internet)
         # Falla si la cobertura del backend baja del 90 % (hoy está en ~95 %).
+        # Los proxies apuntan a un puerto cerrado: cualquier test que intente salir a internet
+        # (p. ej. una descarga de tiktoken o de Hugging Face) falla acá y no en la máquina de otro.
+        env:
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
         run: pytest --cov=backend --cov-report=term --cov-fail-under=90
 
   frontend:
